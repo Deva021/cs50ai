@@ -1,0 +1,8 @@
+/logs
+/bins
+/__pycache__
+/.vscode
+/.config
+/.local
+/.cache
+/.cargo
