@@ -73,7 +73,7 @@ class Maze():
         for i, row in enumerate(self.walls):
             for j, col in enumerate(row):
                 if col:
-                    print("#", end="")
+                    print("\u2588", end="")
                 elif (i, j) == self.start:
                     print("A", end="")
                 elif (i, j) == self.goal:
@@ -106,7 +106,7 @@ class Maze():
 
         # Initialize the frontier to the starting position
         start = Node(state=self.start, action=None, parent=None)
-        frontier = StackFrontier()
+        frontier = QueueFrontier()
         frontier.add(start)
 
         # Initialize and empty explored set
