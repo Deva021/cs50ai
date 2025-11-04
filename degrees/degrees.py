@@ -93,8 +93,31 @@ def shortest_path(source, target):
     """
 
     # TODO
-    raise NotImplementedError
+    path = []
+    start = Node(state=source, parent=None, action=None)
+    frontier = QueueFrontier()
+    frontier.add(start)
+    explored = set()
+    while not frontier.empty():
+        node = frontier.remove()
+        explored.add(node.state)
+        if node.state == target:
+            while node.parent != None:
+                path.append((node.action, node.state))
+                node = node.parent
+            path.reverse()
+            return path
+        neighbours = neighbors_for_person(node.state)
+        for neighbour in neighbours:
+            if neighbour[1] in explored or frontier.contains_state(neighbour[1]):
+                continue
+            new_node = Node(state=neighbour[1], parent=node, action=neighbour[0])
+            frontier.add(new_node)
+    else:
+        return None
+        
 
+        
 
 def person_id_for_name(name):
     """
